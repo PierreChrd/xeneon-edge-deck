@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connecteur Edge Deck</title>
+  <link rel="stylesheet" href="pair.css">
+</head>
+<body>
+  <h1>Connecteur Edge Deck</h1>
+  <p>Dans Edge Deck, ouvre <strong>Connecteur navigateur</strong> et copie un code d’appairage.</p>
+  <form id="pair-form">
+    <label for="pair-code">Code à usage unique</label>
+    <input id="pair-code" type="password" autocomplete="off" spellcheck="false" maxlength="30" required>
+    <button id="pair-submit" type="submit">Associer ce navigateur</button>
+  </form>
+  <p id="pair-status" role="status" aria-live="polite"></p>
+  <script src="pair.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "name": "edge-deck",
+  "version": "0.2.49",
+  "private": true,
+  "description": "Tableau de bord tactile pour CORSAIR XENEON Edge et Home Assistant",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "set \"ELECTRON_RUN_AS_NODE=\" && electron .",
+    "dist:win": "set \"ELECTRON_RUN_AS_NODE=\" && electron-builder --win nsis",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
+  "build": {
+    "appId": "fr.edgedeck.app",
+    "productName": "Edge Deck",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "deck-screens.js",
+      "output.css",
+      "preload.cjs",
+      "main.cjs",
+      "media-bridge-auth.cjs",
+      "media-cover-cache.cjs",
+      "netflix-catalog.cjs",
+      "release-check.cjs",
+      "ddc-client.cjs",
+      "ddc.ps1",
+      "media.ps1",
+      "audio.ps1",
+      "!chrome-extension/**/*",
+      "package.json",
+      "app-theme.css",
+      "product-theme.css",
+      "deck-theme.css",
+      "studio-theme.css",
+      "icons.js",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "chrome-extension",
+        "to": "chrome-extension"
+      },
+      {
+        "from": "ddc.ps1",
+        "to": "ddc.ps1"
+      },
+      {
+        "from": "media.ps1",
+        "to": "media.ps1"
+      },
+      {
+        "from": "audio.ps1",
+        "to": "audio.ps1"
+      },
+      {
+        "from": "assets/edge-deck-mark.png",
+        "to": "edge-deck-mark.png"
+      }
+    ],
+    "win": {
+      "icon": "assets/edge-deck.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "license": "MIT"
+}

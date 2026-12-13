@@ -1,0 +1,55 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-*/
+release/
+coverage/
+.cache/
+.parcel-cache/
+.electron-cache/
+
+# Local application state and backups (may contain Home Assistant credentials)
+state.json
+state.json.*
+edgedeck-state*.json
+*.private.json
+*.local.json
+*.bak
+*.backup
+user-data/
+userdata/
+AppData/
+data/
+backups/
+logs/
+*.log
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+**/.storage/
+**/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+
+# Machine and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*.local.json
+*.code-workspace
+
+# Local Claude Code preview configuration
+.claude/
+
+# Local media connector pairing
+media-bridge-auth.json
+media-bridge-auth.json.*
+cinema-covers/

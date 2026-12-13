@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "description": "Profil partageable des écrans Edge Deck. Les identifiants d’appareils et de moniteurs ont été retirés.",
+  "activeScreen": "home-assistant",
+  "display": {
+    "resolution": "2560 × 720",
+    "refreshRate": "120 Hz",
+    "sidebarPosition": "left"
+  },
+  "homeSectionOrder": [
+    "clock",
+    "weather",
+    "pc",
+    "quick",
+    "ddc"
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "name": "Home",
+      "widgetIds": ["clock", "weather", "display-brightness"]
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "dashboard": "home-assistant",
+      "widgetIds": []
+    },
+    {
+      "id": "calendar",
+      "name": "Calendrier",
+      "dashboard": "calendar",
+      "widgetIds": []
+    },
+    {
+      "id": "studio",
+      "name": "Cinéma",
+      "dashboard": "cinema",
+      "icon": "film",
+      "widgetIds": [
+        "studio-clock",
+        "studio-weather",
+        "studio-player",
+        "studio-brightness",
+        "studio-note"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "clock",
+      "type": "clock",
+      "title": ""
+    },
+    {
+      "id": "weather",
+      "type": "weather",
+      "title": "Météo",
+      "detail": "Conditions locales"
+    },
+    {
+      "id": "display-brightness",
+      "type": "ddc-brightness",
+      "title": "Luminosité des écrans",
+      "detail": "Réglage DDC/CI"
+    },
+    {
+      "id": "studio-clock",
+      "type": "clock",
+      "title": "Studio",
+      "detail": "Heure locale"
+    },
+    {
+      "id": "studio-weather",
+      "type": "weather",
+      "title": "Météo",
+      "detail": "Conditions locales"
+    },
+    {
+      "id": "studio-player",
+      "type": "media-control",
+      "title": "Lecteur multimédia",
+      "detail": "Chrome · VLC"
+    },
+    {
+      "id": "studio-brightness",
+      "type": "ddc-brightness",
+      "title": "Luminosité des écrans",
+      "detail": "Réglage DDC/CI"
+    },
+    {
+      "id": "studio-note",
+      "type": "note",
+      "title": "Session",
+      "detail": "Prêt pour ta prochaine création."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Edge Deck Media Bridge",
+  "version": "1.7.4",
+  "description": "Transmet à Edge Deck les informations du média lu dans l’onglet actif dans Chrome ou Brave, uniquement en local.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:43821/*"],
+  "options_ui": { "page": "pair.html", "open_in_tab": true },
+  "action": { "default_popup": "pair.html", "default_title": "Connecteur Edge Deck" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["netflix.js", "plex-artwork.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }]
+}

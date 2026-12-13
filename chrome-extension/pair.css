@@ -1,0 +1,11 @@
+:root { color-scheme: dark; font: 14px/1.4 system-ui, sans-serif; }
+body { box-sizing: border-box; width: 312px; padding: 18px; margin: 0; background: #181815; color: #f1ece3; }
+h1 { margin: 0 0 8px; font-size: 20px; }
+p { color: #c5bdaf; margin: 0 0 14px; }
+form { display: grid; gap: 8px; }
+input, button { box-sizing: border-box; width: 100%; min-height: 40px; border-radius: 7px; font: inherit; }
+input { padding: 8px 10px; border: 1px solid #6f695f; background: #24231e; color: inherit; }
+button { border: 0; background: #ffdabb; color: #29221b; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .5; }
+#pair-status { margin: 12px 0 0; }
+#pair-status:empty { display: none; }
