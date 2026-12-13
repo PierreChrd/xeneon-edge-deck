@@ -1,0 +1,50 @@
+@font-face {
+  font-family: Archivo;
+  src: url('/assets/fonts/archivo-variable.woff2');
+  font-weight: 100 900;
+}
+:root { color-scheme: dark; font-family: Archivo, "Segoe UI", sans-serif; color: #f6f0e7; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; background: #101113; }
+main { width: 1920px; height: 1080px; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 82% 65%, #38231e 0%, transparent 58%),
+              radial-gradient(ellipse at 8% 8%, #292d3a, transparent 47%), #111215; }
+main::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.17;
+  background: repeating-linear-gradient(90deg, transparent 0 119px, #5e5150 119px 120px);
+  mask-image: radial-gradient(ellipse at 95% 67%, black, transparent 74%); }
+.brand { position:absolute; left:115px; top:59px; display:flex; align-items:center; gap:18px; font-size:29px; font-weight:700; letter-spacing:-.7px; }
+.brand img { width:54px; height:54px; }
+.platform { position:absolute; right:115px; top:80px; font: 16px Consolas, monospace; color:#d5c6b8; letter-spacing:1.6px; }
+.platform span { color:#ff8959; padding:0 10px; }
+header { position:absolute; left:115px; top:153px; right:110px; }
+.feature { color:#ff9b72; font: 600 18px Consolas, monospace; text-transform:uppercase; letter-spacing:3.1px; }
+h1 { margin:13px 0 8px; line-height:1; font-size:78px; font-weight:680; letter-spacing:-4px; }
+header p { color:#ddd1c6; margin:15px 0 0; font-size:30px; letter-spacing:-.55px; }
+#device { position:absolute; left:50%; transform:translateX(-50%); top:360px; width:1664px; height:488px;
+  padding:10px; border:1px solid #87766d; border-radius:21px; background:#0b0c0e;
+  box-shadow:0 22px 110px #000b, 0 3px 4px #0009, inset 0 0 0 2px #302b2a; }
+#device.studio { top:327px; width:1240px; height:606px; border-radius:19px; }
+#screen { position:relative; width:100%; height:100%; overflow:hidden; border-radius:11px; background:#141515; isolation:isolate; }
+iframe { display:block; border:0; position:absolute; inset:0; transform-origin:top left; background:#141515; }
+#deck { width:2560px; height:720px; transform:scale(.64140625, .64722222); }
+#studio { width:1664px; height:798px; transform:scale(.73197115,.73182957); visibility:hidden; }
+.studio #deck { visibility:hidden; }
+.studio #studio { visibility:visible; }
+.device-light { position:absolute; right:25px; bottom:3px; width:11px; height:2px; border-radius:3px; background:#ff9866; opacity:.6; }
+.bottom { position:absolute; left:115px; right:115px; bottom:81px; display:flex; align-items:center; gap:24px;
+  justify-content:space-between; color:#eee0d5; border-top:1px solid #79747777; padding-top:21px; }
+.bottom p { font-size:27px; letter-spacing:-.3px; margin:0; }
+.bottom span { color:#c8b7a9; white-space:nowrap; letter-spacing:2px; font: 15px Consolas, monospace; }
+main:has(.studio) .bottom { bottom:66px; padding-top:16px; }
+.progress { position:absolute; bottom:0; height:4px; left:0; right:0; background:#ffffff0d; }
+.progress div { height:100%; width:0; background:#ff986a; box-shadow:0 0 24px #ff895c80; }
+#pointer { position:absolute; width:35px; height:35px; margin:-17.5px 0 0 -17.5px; border:2px solid #ffd1b6; background:#ff733a52;
+  border-radius:50%; display:none; box-shadow:0 0 20px #ff835852; pointer-events:none; }
+#pointer i { position:absolute; inset:-5px; border:1px solid #ffa977; border-radius:50%; }
+#end { position:absolute; inset:0; display:none; place-content:center; text-align:center; justify-items:center; padding-bottom:30px;
+  background:radial-gradient(ellipse at 50% 52%, #63362286 0%, transparent 57%), #131416; }
+#end img { width:116px; height:116px; margin-bottom:22px; }
+#end strong { font-size:130px; font-weight:720; letter-spacing:-8px; }
+#end p { margin:14px 0 42px; font-size:34px; color:#eee0d4; }
+#end span { font-size:27px; color:#ffab85; }
+#end small { font-size:20px; color:#cab8a9; margin-top:20px; }

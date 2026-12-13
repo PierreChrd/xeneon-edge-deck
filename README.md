@@ -29,6 +29,12 @@
 
 Edge Deck utilise deux fenêtres. **Studio** sert à composer tes scènes et à prévisualiser leur disposition. La **sortie tactile** s’ouvre en plein écran sur le moniteur choisi et reste accessible quand Studio est masqué.
 
+## Démo vidéo
+
+[![Regarder la vidéo de présentation d’Edge Deck](docs/media/edge-deck-demo.png)](https://github.com/PierreChrd/xeneon-edge-deck/raw/refs/heads/main/docs/media/edge-deck-demo.mp4)
+
+48 secondes pour découvrir Studio, Home Assistant, les réglages Windows, Cinéma et le calendrier. La vidéo utilise l’interface d’Edge Deck avec des données de démonstration.
+
 ## Installation
 
 1. Télécharge et exécute l’installateur Windows depuis la [dernière release](https://github.com/PierreChrd/xeneon-edge-deck/releases/latest).
@@ -113,6 +119,12 @@ npm run dist:win -- --publish never
 ```
 
 L’installateur NSIS est généré dans `dist/`. Le dossier `dist/` et les données locales sont ignorés par Git.
+
+Pour régénérer la vidéo à partir de l’interface et des données fictives, installe FFmpeg et rends-le accessible dans le `PATH`, puis exécute la commande suivante après `npm ci`.
+
+```powershell
+npx electron scripts/demo/render.cjs
+```
 
 | Fichier | Responsabilité |
 | --- | --- |
