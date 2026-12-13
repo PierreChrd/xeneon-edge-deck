@@ -4,7 +4,7 @@ const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { setImmediate } = require('node:timers/promises');
 const { test } = require('node:test');
-const { createMediaCoverCache } = require('../media-cover-cache.cjs');
+const { createMediaCoverCache, plexSeriesTitle } = require('../media-cover-cache.cjs');
 
 const cdn = 'https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/';
 const first = cdn + '11111111-1111-1111-1111-111111111111/compose';
@@ -47,4 +47,31 @@ test('temporary image failures preserve a known cover and are rate-limited', asy
   await setImmediate();
   assert.equal(cache.resolve({ ...media, artwork: first }).artwork, artwork);
   assert.equal(requests, 1);
+});
+
+test('Plex uses the episode metadata to find the series and ignores movie credits', () => {
+  const episode = { title: 'Épisode de test', album: 'Saison 1', artist: 'Série de test' };
+  assert.equal(plexSeriesTitle(episode), 'Série de test');
+  assert.equal(plexSeriesTitle({ ...episode, album: 'Série de test · Season 2', artist: 'Autre titre' }), 'Série de test');
+  assert.equal(plexSeriesTitle({ ...episode, album: '', artist: 'Nom d’une personne' }), '');
+  assert.equal(plexSeriesTitle({ ...episode, artist: 'Plex' }), '');
+  assert.equal(plexSeriesTitle({ ...episode, artist: episode.title }), '');
+});
+
+test('Plex reuses artwork across episodes only within the same series and replaces it when a new episode provides artwork', t => {
+  const folder = mkdtempSync(path.join(tmpdir(), 'edge-cover-test-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const episode = { available: true, artist: 'Plex', seriesTitle: 'Série de test', title: 'Épisode 1' };
+  const next = { ...episode, title: 'Épisode 2' };
+  const secondArtwork = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==';
+  const cache = createMediaCoverCache(folder);
+  assert.equal(cache.resolve({ ...episode, artwork }).artwork, artwork);
+  assert.equal(cache.resolve(next).artwork, artwork);
+  assert.equal(cache.resolve({ ...next, seriesTitle: 'Autre série' }).artwork, null);
+  assert.equal(cache.resolve({ ...next, artwork: secondArtwork }).artwork, secondArtwork);
+
+  const reopened = createMediaCoverCache(folder);
+  assert.equal(reopened.resolve(next).artwork, secondArtwork);
+  assert.equal(reopened.resolve({ ...next, title: 'Épisode 3' }).artwork, artwork);
+  assert.equal(reopened.resolve(episode).artwork, artwork);
 });

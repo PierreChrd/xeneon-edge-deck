@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Edge Deck Media Bridge",
-  "version": "1.7.4",
+  "version": "1.7.5",
   "description": "Transmet à Edge Deck les informations du média lu dans l’onglet actif dans Chrome ou Brave, uniquement en local.",
   "permissions": ["storage"],
   "host_permissions": ["http://127.0.0.1:43821/*"],

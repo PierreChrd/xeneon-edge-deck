@@ -12,6 +12,15 @@ function titleKey(title) {
   return String(title || '').split('|')[0].normalize('NFKC').toLowerCase().replace(/[\s:]+/g, ' ').trim();
 }
 
+function plexSeriesTitle({ title, album, artist }) {
+  const season = String(album || '').trim().match(/^(?:(.+?)\s+[·–—-]\s*)?(?:saison|season)\s+\d+$/i);
+  if (!season) return '';
+  const series = String(season[1] || artist || '').trim().slice(0, 200);
+  const key = titleKey(series);
+  return key && key !== titleKey(title) && key !== 'plex' &&
+    !/^(?:plex\.tv|(?:saison|season)\s+\d+)$|(?:https?:\/\/|blob:|file:)/i.test(series) ? series : '';
+}
+
 function validWebp(artwork) {
   const bytes = Buffer.from(artwork.slice(artwork.indexOf(',') + 1), 'base64');
   if (bytes.length < 20 || bytes.readUInt32LE(4) !== bytes.length - 8) return false;
@@ -79,6 +88,9 @@ function createMediaCoverCache(directory, { request = fetch, isDecodable = () =>
       entry.artwork = artwork;
       persist(key, artwork);
     }
+    if (entry.seriesKey && !readCover(path.join(folder, entry.seriesKey + '.cover'), true)) {
+      persist(entry.seriesKey, artwork);
+    }
     return true;
   }
 
@@ -106,9 +118,10 @@ function createMediaCoverCache(directory, { request = fetch, isDecodable = () =>
     const manual = readCover(path.join(directory, 'cinema-covers', hash(title) + '.webp'));
     if (manual) return { ...media, artwork: manual };
 
-    // A new episode can omit its image. The known series title remains the cache key.
-    const key = hash(title.replace(/^(?:watch|regarder)\s+/i, ''));
-    const entry = entries.get(key) || { artwork: readCover(path.join(folder, key + '.cover'), true) };
+    const series = media.artist === 'Plex' && titleKey(media.seriesTitle);
+    const key = series ? hash(JSON.stringify(['plex-episode', series, title])) : hash(title.replace(/^(?:watch|regarder)\s+/i, ''));
+    const seriesKey = series ? hash(JSON.stringify(['plex-series', series])) : null;
+    const entry = entries.get(key) || { seriesKey, artwork: readCover(path.join(folder, key + '.cover'), true) };
     entries.delete(key);
     entries.set(key, entry);
     if (entries.size > maxCachedCovers) entries.delete(entries.keys().next().value);
@@ -133,10 +146,14 @@ function createMediaCoverCache(directory, { request = fetch, isDecodable = () =>
         void refresh(key, entry, sources, signature);
       }
     }
-    return { ...media, artwork: entry.artwork || null };
+    const seriesArtwork = !entry.artwork && seriesKey && (
+      readCover(path.join(directory, 'cinema-covers', hash(series) + '.webp')) ||
+      readCover(path.join(folder, seriesKey + '.cover'), true)
+    );
+    return { ...media, artwork: entry.artwork || seriesArtwork || null };
   }
 
   return { resolve };
 }
 
-module.exports = { createMediaCoverCache, titleKey };
+module.exports = { createMediaCoverCache, titleKey, plexSeriesTitle };

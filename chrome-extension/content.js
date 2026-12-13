@@ -1,5 +1,6 @@
 (() => {
   let lastSignature = '';
+  let lastReportAt = 0;
   const disneyPlayer = location.hostname === 'disneyplus.com' || location.hostname.endsWith('.disneyplus.com');
   const plexArtwork = globalThis.EdgeDeckPlexArtwork;
   const plexPlayer = plexArtwork?.isPlexWeb();
@@ -444,10 +445,12 @@
     const browserTitle = (episode && series) || netflix?.title || title;
     const coverTitle = series || (disneyTitleKey(pageTitle) === 'disney+' ? title : pageTitle || title);
     const [artwork, ...artworkAlternatives] = mediaArtwork(video, metadata, coverTitle, roots);
+    const seriesTitle = plexPlayer ? metadata?.artist || '' : '';
     const payload = {
       available: true,
       title: browserTitle,
       artist,
+      seriesTitle,
       episode,
       album,
       status: video.ended ? 'Stopped' : video.paused ? 'Paused' : 'Playing',
@@ -459,13 +462,20 @@
       artwork,
       artworkAlternatives
     };
-    const signature = [payload.title, episode?.season, episode?.episode, episode?.title, artist, album, payload.status, Math.floor(video.currentTime), video.duration, artwork, ...artworkAlternatives].join('|');
-    if (!disneyPlayer && signature === lastSignature) return;
+    const signature = [payload.title, episode?.season, episode?.episode, episode?.title, artist, album, seriesTitle, payload.status, Math.floor(video.currentTime), video.duration, artwork, ...artworkAlternatives].join('|');
+    const now = Date.now();
+    const plexHeartbeat = plexPlayer && now - lastReportAt >= 3000;
+    if (!disneyPlayer && signature === lastSignature && !plexHeartbeat) return;
     lastSignature = signature;
+    lastReportAt = now;
     chrome.runtime.sendMessage({ type: 'edge-deck-media', payload }).catch(() => {});
   };
   if (disneyPlayer) rememberDisneyCover();
   setInterval(send, 1000);
+  if (plexPlayer) {
+    document.addEventListener('loadedmetadata', send, true);
+    document.addEventListener('playing', send, true);
+  }
   document.addEventListener('play', send, true);
   document.addEventListener('pause', send, true);
 })();

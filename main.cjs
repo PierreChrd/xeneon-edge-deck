@@ -9,7 +9,7 @@ const { pathToFileURL } = require('node:url');
 const { createMediaBridgeAuth, isExtensionOrigin, sanitizeMediaArtwork } = require('./media-bridge-auth.cjs');
 const { createDdcClient } = require('./ddc-client.cjs');
 const { checkLatestRelease } = require('./release-check.cjs');
-const { createMediaCoverCache, titleKey } = require('./media-cover-cache.cjs');
+const { createMediaCoverCache, titleKey, plexSeriesTitle } = require('./media-cover-cache.cjs');
 const { createNetflixCatalog } = require('./netflix-catalog.cjs');
 const readNetflixCatalog = createNetflixCatalog();
 const execFileAsync = promisify(execFile);
@@ -473,6 +473,8 @@ function startBrowserMediaBridge() {
           title: String(media.title || '').slice(0, 300),
           artist: String(media.artist || '').slice(0, 200),
           album: String(media.album || '').slice(0, 200),
+          seriesTitle: media.artist === 'Plex'
+            ? plexSeriesTitle({ title: media.title, album: media.album, artist: media.seriesTitle }) : '',
           episode: Number.isInteger(media.episode?.episode) && media.episode.episode > 0 && media.episode.episode <= 9999
             ? { season: Number.isInteger(media.episode.season) && media.episode.season >= 0 && media.episode.season <= 999 ? media.episode.season : null, episode: media.episode.episode, title: String(media.episode.title || '').trim().slice(0, 240) }
             : null,
@@ -611,12 +613,14 @@ ipcMain.handle('media:request', async (_event, action, positionSeconds = 0, expe
       const artwork = catalog?.artworks[0] || browserMedia.artwork || (sameBrowserTitle ? result.artwork : null);
       const title = catalog && (!browserMedia.title || /^netflix(?:\.com)?$/i.test(browserMedia.title))
         ? catalog.title : browserMedia.title;
+      const seriesTitle = browserMedia.seriesTitle || (browserMedia.artist === 'Plex' && sameBrowserTitle
+        ? plexSeriesTitle({ title, album: browserMedia.album || result.album, artist: result.artist }) : '');
       const nativeTimeline = sameBrowserTitle && result.durationSeconds > 0 && !browserMedia.durationSeconds;
       const coverAlternatives = catalog?.artworks.length
         ? [...catalog.artworks.slice(1), ...(browserMedia.artwork ? [browserMedia.artwork] : []), ...artworkAlternatives]
         : artworkAlternatives;
       return withLocalMediaCover({
-        ...result, ...browserMedia, title, artwork, bridge: 'chrome-extension',
+        ...result, ...browserMedia, title, seriesTitle, artwork, bridge: 'chrome-extension',
         canSkipNext: Boolean(browserMedia.canSkipNext || windowsNext),
         canSeek: Boolean(browserMedia.canSeek || ((sameBrowserTitle || genericNetflixSession) && result.canSeek)),
         positionSeconds: nativeTimeline ? result.positionSeconds : browserMedia.positionSeconds,

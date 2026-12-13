@@ -76,3 +76,17 @@ test('only the Netflix playback document can send Netflix episode details', asyn
   assert.equal(bridge.reports.at(-1).netflixId, null);
   assert.equal(bridge.reports.at(-1).artwork, null);
 });
+
+test('the Plex connector forwards a sanitized series title only from the Plex player document', async () => {
+  const bridge = connectorFixture();
+  const tab = { id: 8, windowId: 1, active: true };
+  const plex = 'http://plex.test:32400/web/index.html#!/server/fixture';
+  const details = { artist: 'Plex', album: 'Saison 1', seriesTitle: 'Série de test token=fixture https://plex.test/private' };
+  await bridge.play(tab, 'Épisode 1', 'Playing', 0, details, plex);
+  assert.equal(bridge.reports.at(-1).seriesTitle, 'Série de test');
+  await bridge.play(tab, 'Épisode 2', 'Playing', 0, details, plex);
+  assert.equal(bridge.reports.at(-1).title, 'Épisode 2');
+  assert.equal(bridge.reports.at(-1).seriesTitle, 'Série de test');
+  await bridge.play(tab, 'Autre vidéo', 'Playing', 0, details, 'https://other.invalid/web/index.html');
+  assert.equal(bridge.reports.at(-1).seriesTitle, '');
+});

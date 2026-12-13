@@ -98,6 +98,18 @@ function netflixVideoId(sender) {
   }
 }
 
+function isPlexFrame(sender) {
+  if (sender.frameId !== 0) return false;
+  try {
+    const url = new URL(sender.url);
+    return /^https?:$/.test(url.protocol) && /^(?:\/web\/?|\/web\/index\.html)$/i.test(url.pathname) &&
+      (url.hostname === 'app.plex.tv' || url.hostname.endsWith('.plex.direct') ||
+        /^#!\/(?:server|home|media|playqueue)(?:\/|\?|$)/i.test(url.hash));
+  } catch {
+    return false;
+  }
+}
+
 function limitSeconds(seconds) {
   return Number.isFinite(seconds) ? Math.max(0, Math.min(86400, seconds)) : 0;
 }
@@ -116,6 +128,7 @@ async function sendToEdgeDeck(media, sender) {
     title: cleanLabel(media.title, 300),
     artist: cleanLabel(media.artist, 200),
     album: cleanLabel(media.album, 200),
+    seriesTitle: media.artist === 'Plex' && isPlexFrame(sender) ? cleanLabel(media.seriesTitle, 200) : '',
     status: ['Playing', 'Paused', 'Stopped'].includes(media.status) ? media.status : 'Paused',
     positionSeconds: limitSeconds(media.positionSeconds),
     durationSeconds: limitSeconds(media.durationSeconds),

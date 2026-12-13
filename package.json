@@ -1,6 +1,6 @@
 {
   "name": "edge-deck",
-  "version": "0.2.49",
+  "version": "0.2.50",
   "private": true,
   "description": "Tableau de bord tactile pour CORSAIR XENEON Edge et Home Assistant",
   "main": "main.cjs",
